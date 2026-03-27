@@ -644,6 +644,42 @@
     </div>
 
     <script>
+        // Get URL parameters and populate template variables
+        function getURLParameter(name) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(name) || '';
+        }
+
+        // Replace all template variables in the page
+        function populateTemplate() {
+            const variables = {
+                'prospect_name': getURLParameter('prospect_name'),
+                'company_name': getURLParameter('company_name'),
+                'sector': getURLParameter('sector'),
+                'title': getURLParameter('title'),
+                'prospect_id': getURLParameter('prospect_id'),
+                'domain_1_name': getURLParameter('domain_1_name'),
+                'domain_1_description': getURLParameter('domain_1_description'),
+                'domain_2_name': getURLParameter('domain_2_name'),
+                'domain_2_description': getURLParameter('domain_2_description'),
+                'domain_3_name': getURLParameter('domain_3_name'),
+                'domain_3_description': getURLParameter('domain_3_description'),
+                'comparable': getURLParameter('comparable'),
+                'risk_insight': getURLParameter('risk_insight')
+            };
+
+            // Replace all {{variable}} in the entire page
+            let html = document.documentElement.innerHTML;
+            for (const [key, value] of Object.entries(variables)) {
+                const regex = new RegExp(`{{${key}}}`, 'g');
+                html = html.replace(regex, value);
+            }
+            document.documentElement.innerHTML = html;
+        }
+
+        // Run on page load
+        populateTemplate();
+
         function switchTab(event, tabName) {
             // Hide all tabs
             const tabs = document.querySelectorAll('.tab-content');
@@ -662,7 +698,7 @@
             // Google Analytics tracking
             gtag('event', 'tab_view', {
                 'tab_name': tabName,
-                'company': '{{company_name}}'
+                'company': getURLParameter('company_name')
             });
         }
 
@@ -673,8 +709,8 @@
 
         // Page view tracking
         gtag('event', 'page_view', {
-            'page_title': 'Structural Intelligence Briefing — {{company_name}}',
-            'page_path': '/briefing/{{prospect_id}}'
+            'page_title': 'Structural Intelligence Briefing — ' + getURLParameter('company_name'),
+            'page_path': '/briefing/' + getURLParameter('prospect_id')
         });
     </script>
 </body>
