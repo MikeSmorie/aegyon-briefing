@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{company_name}} — Structural Intelligence Briefing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0D1117 0%, #1A1F2E 100%);
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.5rem;
+        }
+
+        .meta {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 1.5rem;
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-button {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+        }
+
+        .tab-button:hover {
+            color: #00CFDE;
+        }
+
+        .tab-button.active {
+            color: #FFFFFF;
+            border-bottom-color: #00CFDE;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Content Sections */
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            color: #FFFFFF;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .section h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            color: #FFFFFF;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Eyebrow Label */
+        .eyebrow {
+            display: inline-block;
+            background: rgba(0, 207, 222, 0.15);
+            backdrop-filter: blur(12px);
+            color: #00CFDE;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h4 {
+            color: #FFFFFF;
+            margin-bottom: 0.5rem;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.8;
+        }
+
+        /* Risk Cards with Color Coding */
+        .risk-card {
+            border-left: 4px solid;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            border-radius: 4px;
+        }
+
+        .risk-card.critical {
+            border-left-color: #FF6B6B;
+        }
+
+        .risk-card.critical .risk-label {
+            color: #FF6B6B;
+        }
+
+        .risk-card.warning {
+            border-left-color: #FFD93D;
+        }
+
+        .risk-card.warning .risk-label {
+            color: #FFD93D;
+        }
+
+        .risk-card.monitored {
+            border-left-color: #00CFDE;
+        }
+
+        .risk-card.monitored .risk-label {
+            color: #00CFDE;
+        }
+
+        .risk-card.healthy {
+            border-left-color: #6BCF7F;
+        }
+
+        .risk-card.healthy .risk-label {
+            color: #6BCF7F;
+        }
+
+        .risk-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .risk-title {
+            color: #FFFFFF;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .risk-description {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Video Card */
+        .video-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .video-title {
+            color: #FFFFFF;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-desc {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .video-link {
+            display: inline-block;
+            background: #00CFDE;
+            color: #0D1117;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .video-link:hover {
+            background: #00B8C8;
+            transform: translateY(-2px);
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            background: #00CFDE;
+            color: #0D1117;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .cta-button:hover {
+            background: #00B8C8;
+            transform: translateY(-2px);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .cta-button.secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #00CFDE;
+            color: #00CFDE;
+        }
+
+        /* Author Section */
+        .author-section {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .author-photo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #00CFDE, #00A8B8);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0D1117;
+            font-weight: 600;
+            font-size: 3rem;
+        }
+
+        .author-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            color: #FFFFFF;
+            margin-bottom: 0.5rem;
+        }
+
+        .author-bio {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .author-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .author-link {
+            color: #00CFDE;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .author-link:hover {
+            color: #FFFFFF;
+        }
+
+        /* Calendly Integration */
+        .calendly-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .calendly-button {
+            background: #00CFDE;
+            color: #0D1117;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .calendly-button:hover {
+            background: #00B8C8;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .section h2 {
+                font-size: 1.5rem;
+            }
+
+            .tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+            }
+
+            .tab-button {
+                padding: 0.75rem 1.25rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>{{company_name}}</h1>
+            <p>Structural Intelligence Briefing</p>
+            <div class="meta">
+                Prepared for: {{prospect_name}} | {{title}}<br>
+                Date: <span id="current-date"></span>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab(event, 'overview')">Overview</button>
+            <button class="tab-button" onclick="switchTab(event, 'analysis')">Full Analysis</button>
+            <button class="tab-button" onclick="switchTab(event, 'methodology')">Our Approach</button>
+            <button class="tab-button" onclick="switchTab(event, 'casestudies')">Case Studies</button>
+            <button class="tab-button" onclick="switchTab(event, 'contact')">Let's Talk</button>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <div id="overview" class="tab-content active">
+            <div class="section">
+                <div class="eyebrow">Current State</div>
+                <h2>What We Found</h2>
+                <p>Based on your audit responses, we've mapped {{company_name}}'s structural position across 10 critical domains. Here's what matters:</p>
+            </div>
+
+            <div class="risk-card critical">
+                <div class="risk-label">Critical</div>
+                <div class="risk-title">{{domain_1_name}}</div>
+                <div class="risk-description">{{domain_1_description}}</div>
+            </div>
+
+            <div class="risk-card warning">
+                <div class="risk-label">Warning</div>
+                <div class="risk-title">{{domain_2_name}}</div>
+                <div class="risk-description">{{domain_2_description}}</div>
+            </div>
+
+            <div class="risk-card monitored">
+                <div class="risk-label">Monitored</div>
+                <div class="risk-title">{{domain_3_name}}</div>
+                <div class="risk-description">{{domain_3_description}}</div>
+            </div>
+
+            <div class="section" style="margin-top: 2rem;">
+                <div class="eyebrow">Context</div>
+                <h3>Comparable Position</h3>
+                <p>{{comparable}}</p>
+            </div>
+
+            <div class="section">
+                <div class="eyebrow">Key Insight</div>
+                <h3>What's Really at Stake</h3>
+                <p>{{risk_insight}}</p>
+            </div>
+
+            <div class="card">
+                <h4>Input Quality = Output Quality</h4>
+                <p>We build dossiers based on your input. The depth and honesty of your answers directly determines the depth of insight we can produce. No pressure — once you see what we can produce from your first draft, you'll grasp the hidden depth in our questions. Your second draft will be world-class. Refinement is where the real value emerges. We're perfectly happy to produce versions until it's perfect.</p>
+            </div>
+        </div>
+
+        <!-- TAB 2: FULL ANALYSIS -->
+        <div id="analysis" class="tab-content">
+            <div class="section">
+                <div class="eyebrow">10 Structural Domains</div>
+                <h2>Complete Assessment</h2>
+                <p>We stress-test your organization across these 10 domains:</p>
+            </div>
+
+            <div class="card">
+                <h4>Financial Runway</h4>
+                <p>How long can the organization sustain operations given current burn rate, cash position, and funding sources?</p>
+            </div>
+
+            <div class="card">
+                <h4>Revenue Collection</h4>
+                <p>Is payment flowing predictably? What's the lag? Are there concentration risks?</p>
+            </div>
+
+            <div class="card">
+                <h4>Expenditure Control</h4>
+                <p>Are expenses tracking to plan? What's discretionary vs. committed?</p>
+            </div>
+
+            <div class="card">
+                <h4>Debt Service</h4>
+                <p>Can obligations be met reliably? What's the covenant risk?</p>
+            </div>
+
+            <div class="card">
+                <h4>Service Delivery</h4>
+                <p>Is the core product/service being delivered to specification? At what cost?</p>
+            </div>
+
+            <div class="card">
+                <h4>Governance</h4>
+                <p>Does leadership have visibility into structural health? Are decisions made on real data?</p>
+            </div>
+
+            <div class="card">
+                <h4>Regulatory</h4>
+                <p>Are you exposed to regulatory change? Compliance costs? Reporting requirements?</p>
+            </div>
+
+            <div class="card">
+                <h4>AI & Procurement</h4>
+                <p>How is technology adoption impacting your competitive position and cost structure?</p>
+            </div>
+
+            <div class="card">
+                <h4>Macro Resilience</h4>
+                <p>How vulnerable are you to economic, geopolitical, or market disruption?</p>
+            </div>
+
+            <div class="card">
+                <h4>Staffing</h4>
+                <p>Is the team capable of executing your strategy? What's the flight risk?</p>
+            </div>
+        </div>
+
+        <!-- TAB 3: OUR APPROACH -->
+        <div id="methodology" class="tab-content">
+            <div class="section">
+                <div class="eyebrow">How We Work</div>
+                <h2>Our Methodology</h2>
+                <p>We don't consult. We audit. We ask hard questions and show you what the answers reveal about your real position.</p>
+            </div>
+
+            <div class="section">
+                <h3>The Process</h3>
+                <p>You answer 8 questions as honestly as you can. From those answers, we map your structural health across 10 critical domains. The output is a briefing that shows you what your organization is really dealing with — not what you hope to be dealing with.</p>
+            </div>
+
+            <div class="section">
+                <div class="eyebrow">Key Video Briefings</div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-title">The Quiet Risk in the AI Era (14 min)</div>
+                <div class="video-desc">Board-level exposure most advisors miss</div>
+                <a href="https://www.youtube.com/watch?v=lT8pgNhiEi0" target="_blank" class="video-link">→ Watch on YouTube</a>
+            </div>
+
+            <div class="video-card">
+                <div class="video-title">Structural Health: What CEOs Actually Need to Know (18 min)</div>
+                <div class="video-desc">Why traditional risk frameworks fail. What actually works.</div>
+                <a href="https://www.youtube.com/watch?v=VIDEO_ID_2" target="_blank" class="video-link">→ Watch on YouTube</a>
+            </div>
+
+            <div class="section">
+                <div class="eyebrow">Audio Briefings</div>
+                <p>Access curated audio briefings on structural risk, governance, and competitive positioning at <a href="https://aegyon.com/briefings" style="color: #00CFDE;">aegyon.com/briefings</a></p>
+            </div>
+        </div>
+
+        <!-- TAB 4: CASE STUDIES -->
+        <div id="casestudies" class="tab-content">
+            <div class="section">
+                <div class="eyebrow">Real Examples</div>
+                <h2>What This Looks Like</h2>
+                <p>Here's an example of a structural intelligence audit and the kind of insight it produces:</p>
+            </div>
+
+            <div class="card">
+                <h4>Municipal Structural Intelligence: A Real City Audit</h4>
+                <p>We analyzed a major metro area's service delivery sustainability across 10 structural domains. The audit revealed critical gaps in revenue collection, governance visibility, and macro resilience that traditional audits had missed.</p>
+                <p style="margin-top: 1rem;"><a href="https://aegyon.com/case-studies/city-structural-audit" style="color: #00CFDE;">→ Read the full case study</a></p>
+            </div>
+
+            <div class="card">
+                <h4>Enterprise Resource Planning: Structural Stress Test</h4>
+                <p>A Fortune 500 company used our audit to map organizational structural health before a major digital transformation. The briefing revealed staffing and governance risks that project plans hadn't accounted for.</p>
+                <p style="margin-top: 1rem;"><a href="https://aegyon.com/case-studies/enterprise-transformation" style="color: #00CFDE;">→ Read the full case study</a></p>
+            </div>
+
+            <div class="section">
+                <div class="eyebrow">Download Resources</div>
+                <h3>Audit Frameworks & Tools</h3>
+            </div>
+
+            <div class="card">
+                <h4>Structural Intelligence Framework Overview</h4>
+                <p>The complete methodology behind our 10-domain stress-test approach.</p>
+                <p style="margin-top: 1rem;"><a href="https://aegyon.com/resources/framework-overview" style="color: #00CFDE;">→ Download</a></p>
+            </div>
+
+            <div class="card">
+                <h4>Implementation Roadmap Template</h4>
+                <p>How to move from audit to action. A phased plan for addressing structural gaps.</p>
+                <p style="margin-top: 1rem;"><a href="https://aegyon.com/resources/implementation-roadmap" style="color: #00CFDE;">→ Download</a></p>
+            </div>
+        </div>
+
+        <!-- TAB 5: CONTACT -->
+        <div id="contact" class="tab-content">
+            <div class="section">
+                <div class="eyebrow">Next Steps</div>
+                <h2>Let's Talk</h2>
+                <p>You've seen what we found. Now let's discuss what it means and what happens next.</p>
+            </div>
+
+            <div class="author-section">
+                <div class="author-photo">M</div>
+                <div class="author-name">Michael Smorenburg</div>
+                <div class="author-bio">Founder, Aegyon. Structural intelligence systems for institutions under pressure.</div>
+                <div class="author-links">
+                    <a href="https://www.linkedin.com/in/michaelsmorie/" class="author-link">LinkedIn →</a>
+                    <a href="https://aegyon.com" class="author-link">Website →</a>
+                </div>
+            </div>
+
+            <div class="calendly-container">
+                <h3 style="color: #FFFFFF; margin-bottom: 1.5rem;">Schedule a 30-Minute Briefing</h3>
+                <a href="https://calendly.com/michaelsthewriter/30min" target="_blank" class="calendly-button">Book a Time</a>
+            </div>
+
+            <div class="card" style="margin-top: 2rem; text-align: center;">
+                <h4>Prefer Email?</h4>
+                <p>michael@aegyon.com</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(event, tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Google Analytics tracking
+            gtag('event', 'tab_view', {
+                'tab_name': tabName,
+                'company': '{{company_name}}'
+            });
+        }
+
+        // Set current date
+        const today = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = today.toLocaleDateString('en-US', options);
+
+        // Page view tracking
+        gtag('event', 'page_view', {
+            'page_title': 'Structural Intelligence Briefing — {{company_name}}',
+            'page_path': '/briefing/{{prospect_id}}'
+        });
+    </script>
+</body>
+</html>
